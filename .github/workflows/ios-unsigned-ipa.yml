@@ -1,0 +1,36 @@
+name: build-unsigned-ipa
+on:
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm install --no-audit --no-fund
+      - name: Sync iOS (pod install)
+        run: npx cap sync ios
+      - name: Build unsigned .app
+        run: |
+          set -e
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" EXPANDED_CODE_SIGN_IDENTITY="" \
+            | tail -40
+      - name: Package unsigned .ipa
+        run: |
+          set -e
+          mkdir -p dist/Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app dist/Payload/
+          cd dist && zip -qry ../Ziwei-unsigned.ipa Payload && cd ..
+          ls -lh Ziwei-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ziwei-unsigned-ipa
+          path: Ziwei-unsigned.ipa
+          retention-days: 30

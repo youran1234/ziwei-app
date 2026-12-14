@@ -1,0 +1,23 @@
+{
+  "name": "ziwei-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "紫微命盘 Android/iOS 壳应用（Capacitor）",
+  "scripts": {
+    "sync:android": "npx cap sync android"
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/ios": "^6.2.4",
+    "@capacitor/splash-screen": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3"
+  }
+}

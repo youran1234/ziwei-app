@@ -1,0 +1,16 @@
+{
+  "appId": "com.yumitudouni.ziwei",
+  "appName": "紫微命盘",
+  "webDir": "www",
+  "server": {
+    "url": "https://ziwei.yumitudouni.cn:16666",
+    "androidScheme": "https",
+    "cleartext": false,
+    "allowNavigation": ["ziwei.yumitudouni.cn"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
